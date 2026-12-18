@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALHALLA | L2 Reborn Eternal 10x Interlude</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Nórdica/Épica) e Inter (Leitura limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0a0b0e',
+                        slateDark: '#12151c',
+                        slateCard: '#171b24',
+                        gold: {
+                            light: '#f3d893',
+                            DEFAULT: '#d4af37',
+                            dark: '#9b7b1f',
+                            muted: 'rgba(212, 175, 55, 0.25)'
+                        },
+                        ice: {
+                            DEFAULT: '#a5d8ff',
+                            glow: 'rgba(165, 216, 255, 0.15)'
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 20px rgba(212, 175, 55, 0.25)',
+                        'gold-lg': '0 0 35px rgba(212, 175, 55, 0.35)',
+                        'ice-glow': '0 0 25px rgba(165, 216, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0b0e;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Fundo hero nórdico */
+        .hero-bg {
+            background: 
+                radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 80% 70%, rgba(165, 216, 255, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, rgba(10, 11, 14, 0.75) 0%, #0a0b0e 100%);
+        }
+
+        /* Borda rúnica estilizada */
+        .runic-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(23, 27, 36, 0.9), rgba(14, 17, 23, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.35s ease;
+        }
+
+        .runic-card:hover {
+            border-color: rgba(212, 175, 55, 0.75);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .runic-card::before, .runic-card::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: #d4af37;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .runic-card::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid #d4af37;
+            border-left: 2px solid #d4af37;
+        }
+
+        .runic-card::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid #d4af37;
+            border-right: 2px solid #d4af37;
+        }
+
+        /* Texto dourado metálico */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fff1c2 0%, #d4af37 50%, #9b7b1f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Divisor rúnico */
+        .runic-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .runic-divider::before, .runic-divider::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            max-width: 160px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
+        }
+
+        /* Canvas de partículas (neve/brasas) */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Navegação ativa */
+        .nav-link.active {
+            color: #d4af37;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #d4af37;
+            box-shadow: 0 0 8px #d4af37;
+        }
+
+        /* Animação de fade entre abas */
+        .tab-section {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0b0e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333b4d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian relative min-h-screen flex flex-col">
+
+    <!-- Canvas de Partículas (Brasas douradas e Neve sutil) -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navbar Fixa -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo / Nome do Clã -->
+                <a href="#inicio" onclick="switchTab('inicio', event)" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded border border-gold/50 bg-slateCard flex items-center justify-center group-hover:shadow-gold-glow transition-all">
+                        <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12M8 9l4 4 4-4" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-cinzel font-bold text-xl tracking-widest text-gold-gradient leading-none">VALHALLA</span>
+                        <span class="text-[10px] sm:text-xs text-slate-400 tracking-wider uppercase mt-0.5">L2 Reborn Eternal 10x • Interlude</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-7 font-cinzel text-sm tracking-wider">
+                    <button onclick="switchTab('inicio')" data-tab="inicio" class="nav-link active text-slate-200 hover:text-gold transition-colors py-1">Início</button>
+                    <button onclick="switchTab('sobre')" data-tab="sobre" class="nav-link text-slate-200 hover:text-gold transition-colors py-1">Sobre Nós</button>
+                    <button onclick="switchTab('hierarquia')" data-tab="hierarquia" class="nav-link text-slate-200 hover:text-gold transition-colors py-1">Hierarquia</button>
+                    <button onclick="switchTab('recrutamento')" data-tab="recrutamento" class="nav-link text-slate-200 hover:text-gold transition-colors py-1">Recrutamento</button>
+                    <button onclick="switchTab('midia')" data-tab="midia" class="nav-link text-slate-200 hover:text-gold transition-colors py-1">Mídia</button>
+                </nav>
+
+                <!-- Botão Discord Desktop + Botão Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="https://discord.gg/3NxWqZ7t2Y" target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:flex items-center gap-2 bg-[#5865F2]/20 hover:bg-[#5865F2] border border-[#5865F2]/60 text-white px-4 py-2 rounded font-medium text-sm transition-all hover:shadow-[0_0_15px_rgba(88,101,242,0.5)]">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                        <span>Discord</span>
+                    </a>
+
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded text-slate-300 hover:text-gold focus:outline-none">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slateDark/95 border-b border-gold/20 px-4 pt-2 pb-4 space-y-2">
+            <button onclick="switchTab('inicio'); toggleMobileMenu()" class="block w-full text-left font-cinzel text-slate-200 hover:text-gold py-2 border-b border-white/5">Início</button>
+            <button onclick="switchTab('sobre'); toggleMobileMenu()" class="block w-full text-left font-cinzel text-slate-200 hover:text-gold py-2 border-b border-white/5">Sobre Nós</button>
+            <button onclick="switchTab('hierarquia'); toggleMobileMenu()" class="block w-full text-left font-cinzel text-slate-200 hover:text-gold py-2 border-b border-white/5">Hierarquia</button>
+            <button onclick="switchTab('recrutamento'); toggleMobileMenu()" class="block w-full text-left font-cinzel text-slate-200 hover:text-gold py-2 border-b border-white/5">Recrutamento</button>
+            <button onclick="switchTab('midia'); toggleMobileMenu()" class="block w-full text-left font-cinzel text-slate-200 hover:text-gold py-2 border-b border-white/5">Mídia</button>
+            <a href="https://discord.gg/3NxWqZ7t2Y" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 mt-3 bg-[#5865F2] text-white px-4 py-2.5 rounded font-medium">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+                Entrar no Discord
+            </a>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal (SPA com abas) -->
+    <main class="relative z-10 flex-grow pt-20">
+
+        <!-- =========================================
+             SEÇÃO 1: INÍCIO (HERO)
+        ========================================== -->
+        <section id="tab-inicio" class="tab-section hero-bg min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-16">
+            <div class="max-w-4xl mx-auto text-center">
+                
+                <!-- Runas decorativas superiores -->
+                <div class="text-gold/50 tracking-[0.8em] text-sm sm:text-base mb-4 font-serif select-none">
+                    ᚡ ᚨ ᛚ ᚺ ᚨ ᛚ ᛚ ᚨ
+                </div>
+
+                <!-- Badges rápidas -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8">
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-slateCard border border-gold/30 text-gold-light">
+                        Servidor: L2 Reborn Eternal 10x
+                    </span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-slateCard border border-ice/30 text-ice">
+                        Crônica: Interlude
+                    </span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-slateCard border border-green-500/30 text-green-400">
+                        🇧🇷 Clã BR
+                    </span>
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="font-cinzel font-black text-5xl sm:text-7xl md:text-8xl tracking-widest text-gold-gradient drop-shadow-2xl mb-4">
+                    VALHALLA
+                </h1>
+
+                <p class="font-cinzel text-sm sm:text-lg text-gold-light/90 tracking-[0.25em] uppercase mb-2">
+                    L2 Reborn Eternal 10x Interlude
+                </p>
+
+                <div class="runic-divider my-6">
+                    <span class="text-gold text-xl">ᛟ</span>
+                </div>
+
+                <!-- Slogan Nórdico -->
+                <p class="font-cinzel text-lg sm:text-2xl text-slate-200 tracking-wide mb-3">
+                    Honra, Glória e Sangue em Batalha
+                </p>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mb-10">
+                    Fundado em <span class="text-gold-light font-semibold">Abril de 2026</span> • Unidos sob o estandarte do norte para conquistar castelos, derrotar Raid Bosses e dominar o PvP no servidor Reborn.
+                </p>
+
+                <!-- Botões de Ação (CTAs) -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="switchTab('recrutamento')"
+                            class="w-full sm:w-auto px-8 py-4 rounded bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-obsidian font-cinzel font-bold tracking-wider uppercase text-sm hover:shadow-gold-lg transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                        ⚔️ Alistar-se no Clã
+                    </button>
+
+                    <a href="https://discord.gg/3NxWqZ7t2Y" target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded bg-slateCard/90 border border-gold/40 hover:border-gold text-slate-100 font-cinzel font-semibold tracking-wider uppercase text-sm transition-all hover:shadow-gold-glow">
+                        <svg class="w-5 h-5 text-[#5865F2]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                        Entrar no Discord
+                    </a>
+                </div>
+
+                <!-- Atalhos rápidos -->
+                <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                    <div onclick="switchTab('sobre')" class="runic-card p-4 rounded cursor-pointer text-left">
+                        <p class="font-cinzel text-gold text-xs tracking-wider uppercase">Nossa História</p>
+                        <p class="text-slate-300 text-sm mt-1">Conheça nossos valores e objetivos no Eternal 10x.</p>
+                    </div>
+                    <div onclick="switchTab('hierarquia')" class="runic-card p-4 rounded cursor-pointer text-left">
+                        <p class="font-cinzel text-gold text-xs tracking-wider uppercase">Liderança</p>
+                        <p class="text-slate-300 text-sm mt-1">Ragnar, Matheus e Word à frente da guerra.</p>
+                    </div>
+                    <div onclick="switchTab('midia')" class="runic-card p-4 rounded cursor-pointer text-left">
+                        <p class="font-cinzel text-gold text-xs tracking-wider uppercase">Mídia & Vídeos</p>
+                        <p class="text-slate-300 text-sm mt-1">Assista às Sieges, Raids e PvPs do clã.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SEÇÃO 2: SOBRE NÓS
+        ========================================== -->
+        <section id="tab-sobre" class="tab-section hidden max-w-6xl mx-auto px-4 py-16">
+            <div class="text-center mb-12">
+                <span class="text-gold/70 font-serif tracking-[0.5em] text-sm block mb-2">ᛋ ᛟ ᛒ ᚱ ᛖ</span>
+                <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-gold-gradient">Sobre Nós</h2>
+                <div class="runic-divider mt-4">
+                    <span class="text-gold">ᛉ</span>
+                </div>
+            </div>
+
+            <!-- Caixa principal com o texto exato solicitado -->
+            <div class="runic-card rounded-lg p-8 sm:p-12 max-w-4xl mx-auto text-center mb-14 shadow-2xl">
+                <svg class="w-10 h-10 text-gold/60 mx-auto mb-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <p class="text-slate-200 text-lg sm:text-xl leading-relaxed font-light">
+                    "Somos um Clan BR ativo no Servidor L2Reborn Eternal 10x Clan fundado em 2026 no Servidor Reborn, Somos um clã com valores e princípios próprios. Reunimos jogadores brasileiros participando de Sieges, Raid Bosses, PvP um clan competitivo, um grupo de amigos unidos em busca de se tornar cada dia mais forte no cenário."
+                </p>
+                <div class="mt-6 text-gold font-cinzel text-sm tracking-widest uppercase">
+                    — Clã Valhalla • Desde Abril de 2026
+                </div>
+            </div>
+
+            <!-- 4 Pilares do Clã -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="runic-card rounded-lg p-6 text-center">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-2xl">
+                        🏰
+                    </div>
+                    <h3 class="font-cinzel text-lg font-bold text-gold-light mb-2">Castle Sieges</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Organização tática em voz no Discord para atacar e defender castelos em batalhas épicas semanais.
+                    </p>
+                </div>
+
+                <div class="runic-card rounded-lg p-6 text-center">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-2xl">
+                        🐉
+                    </div>
+                    <h3 class="font-cinzel text-lg font-bold text-gold-light mb-2">Raid Bosses</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Disputas de Bosses e Epics com foco em progressão coletiva para fortalecer todo o clã.
+                    </p>
+                </div>
+
+                <div class="runic-card rounded-lg p-6 text-center">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-2xl">
+                        ⚔️
+                    </div>
+                    <h3 class="font-cinzel text-lg font-bold text-gold-light mb-2">PvP & GvG</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Presença constante nas áreas de farm e conflito, defendendo nossa tag com honra e competitividade.
+                    </p>
+                </div>
+
+                <div class="runic-card rounded-lg p-6 text-center">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-2xl">
+                        🛡️
+                    </div>
+                    <h3 class="font-cinzel text-lg font-bold text-gold-light mb-2">Irmandade BR</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Respeito mútuo, amizade e união. Mais que um clã no Lineage 2, somos uma família guerreira.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SEÇÃO 3: HIERARQUIA (OS LÍDERES)
+        ========================================== -->
+        <section id="tab-hierarquia" class="tab-section hidden max-w-6xl mx-auto px-4 py-16">
+            <div class="text-center mb-12">
+                <span class="text-gold/70 font-serif tracking-[0.5em] text-sm block mb-2">ᚺ ᛁ ᛖ ᚱ ᚨ ᚱ ᚲ ᛁ ᚨ</span>
+                <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-gold-gradient">Hierarquia de Valhalla</h2>
+                <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                    Os guerreiros que guiam nosso estandarte nos campos de batalha do L2 Reborn Eternal 10x.
+                </p>
+                <div class="runic-divider mt-4">
+                    <span class="text-gold">ᛟ</span>
+                </div>
+            </div>
+
+            <div class="mb-6 text-center">
+                <span class="inline-block px-4 py-1 rounded-full bg-gold/10 border border-gold/40 font-cinzel text-xs tracking-widest text-gold uppercase">
+                    Alto Conselho • Liderança
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-16">
+                <!-- Líder: Ragnar -->
+                <div class="runic-card rounded-xl p-8 text-center flex flex-col items-center border-gold/50 shadow-gold-glow">
+                    <div class="relative mb-5">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold/30 to-slateDark border-2 border-gold flex items-center justify-center shadow-gold-glow">
+                            <span class="font-cinzel font-black text-3xl text-gold-light">R</span>
+                        </div>
+                        <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gold text-obsidian font-cinzel font-bold text-[10px] px-3 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
+                            Fundador
+                        </span>
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-bold text-gold-light tracking-wider">Ragnar</h3>
+                    <p class="text-ice text-xs font-medium uppercase tracking-widest mt-1 mb-4">Líder Supremo • Jarl</p>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Fundador do clã Valhalla em Abril de 2026. Responsável pela visão estratégica, diplomacia e liderança geral das forças.
+                    </p>
+                </div>
+
+                <!-- Líder: Matheus -->
+                <div class="runic-card rounded-xl p-8 text-center flex flex-col items-center">
+                    <div class="relative mb-5">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold/25 to-slateDark border-2 border-gold/70 flex items-center justify-center">
+                            <span class="font-cinzel font-black text-3xl text-gold-light">M</span>
+                        </div>
+                        <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-slateDark border border-gold text-gold font-cinzel font-bold text-[10px] px-3 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
+                            Liderança
+                        </span>
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-bold text-gold-light tracking-wider">Matheus</h3>
+                    <p class="text-ice text-xs font-medium uppercase tracking-widest mt-1 mb-4">Líder • Jarl</p>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Co-líder do clã. Atua diretamente na coordenação dos membros, eventos, Raid Bosses e fortalecimento da comunidade BR.
+                    </p>
+                </div>
+
+                <!-- Líder: Word -->
+                <div class="runic-card rounded-xl p-8 text-center flex flex-col items-center">
+                    <div class="relative mb-5">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold/25 to-slateDark border-2 border-gold/70 flex items-center justify-center">
+                            <span class="font-cinzel font-black text-3xl text-gold-light">W</span>
+                        </div>
+                        <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-slateDark border border-gold text-gold font-cinzel font-bold text-[10px] px-3 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
+                            Liderança
+                        </span>
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-bold text-gold-light tracking-wider">Word</h3>
+                    <p class="text-ice text-xs font-medium uppercase tracking-widest mt-1 mb-4">Líder • Jarl</p>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Co-líder do clã. Peça-chave na organização de PvPs, Castle Sieges e apoio estratégico em batalha.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Espaço futuro para Oficiais / Party Leaders -->
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-6">
+                    <span class="inline-block px-4 py-1 rounded-full bg-slateCard border border-slate-700 font-cinzel text-xs tracking-widest text-slate-400 uppercase">
+                        Oficiais & Party Leaders (Em Formação)
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <div class="rounded-lg border border-dashed border-gold/25 bg-slateCard/40 p-6 text-center">
+                        <p class="font-cinzel text-slate-400 text-sm">Cargo Disponível</p>
+                        <p class="text-slate-500 text-xs mt-1">Vice-Líder / Comandante</p>
+                    </div>
+                    <div class="rounded-lg border border-dashed border-gold/25 bg-slateCard/40 p-6 text-center">
+                        <p class="font-cinzel text-slate-400 text-sm">Cargo Disponível</p>
+                        <p class="text-slate-500 text-xs mt-1">Party Leader (CP)</p>
+                    </div>
+                    <div class="rounded-lg border border-dashed border-gold/25 bg-slateCard/40 p-6 text-center">
+                        <p class="font-cinzel text-slate-400 text-sm">Cargo Disponível</p>
+                        <p class="text-slate-500 text-xs mt-1">Oficial de Recrutamento</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SEÇÃO 4: RECRUTAMENTO (GOOGLE FORMS / DISCORD)
+        ========================================== -->
+        <section id="tab-recrutamento" class="tab-section hidden max-w-6xl mx-auto px-4 py-16">
+            <div class="text-center mb-12">
+                <span class="text-gold/70 font-serif tracking-[0.5em] text-sm block mb-2">ᚨ ᛚ ᛁ ᛋ ᛏ ᚨ ᛗ ᛖ ᚾ ᛏ ᛟ</span>
+                <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-gold-gradient">Recrutamento</h2>
+                <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                    Os portões de Valhalla estão abertos para guerreiros brasileiros comprometidos e com sede de batalha.
+                </p>
+                <div class="runic-divider mt-4">
+                    <span class="text-gold">ᛏ</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Requisitos (2 colunas) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="runic-card rounded-lg p-6 h-full">
+                        <h3 class="font-cinzel text-xl font-bold text-gold-light mb-4 flex items-center gap-2">
+                            <span>📜</span> Requisitos
+                        </h3>
+                        <ul class="space-y-3 text-slate-300 text-sm">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold mt-0.5">✔</span>
+                                <span>Ser Jogador Brasileiro ou falar português.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold mt-0.5">✔</span>
+                                <span><strong>Ts3 Obrigatório</strong> durante Sieges, Raid Bosses e PvPs.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold mt-0.5">✔</span>
+                                <span>Respeito aos membros, aliados e à hierarquia do clã.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold mt-0.5">✔</span>
+                                <span>Espírito competitivo e trabalho em equipe.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold mt-0.5">✔</span>
+                                <span>Participar dos eventos do servidor sempre que estiver online.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Painel de Alistamento (3 colunas) - Renderizado dinamicamente conforme GOOGLE_FORMS_URL -->
+                <div class="lg:col-span-3 runic-card rounded-lg p-8 flex flex-col justify-center items-center text-center">
+                    <div id="recruitment-content" class="w-full max-w-md mx-auto">
+                        <!-- Preenchido via JS (Google Forms ou Discord) -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SEÇÃO 5: MÍDIA (VÍDEOS DO YOUTUBE)
+        ========================================== -->
+        <section id="tab-midia" class="tab-section hidden max-w-6xl mx-auto px-4 py-16">
+            <div class="text-center mb-12">
+                <span class="text-gold/70 font-serif tracking-[0.5em] text-sm block mb-2">ᛗ ᛁ ᛞ ᛁ ᚨ</span>
+                <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-gold-gradient">Mídia & Batalhas</h2>
+                <p class="text-slate-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                    Reviva nossas maiores vitórias em Sieges, Raid Bosses e PvPs no YouTube.
+                </p>
+                <div class="runic-divider mt-4">
+                    <span class="text-gold">ᛒ</span>
+                </div>
+            </div>
+
+            <!-- PAINEL SECRETO DO ADMINISTRADOR (100% OCULTO PARA VISITANTES) -->
+            <div id="secret-admin-container" class="hidden runic-card rounded-lg p-6 max-w-3xl mx-auto mb-12 border-gold/60 shadow-gold-glow">
+                
+                <!-- Etapa 1: Solicitação de PIN -->
+                <div id="admin-pin-screen">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <h3 class="font-cinzel text-lg font-bold text-gold-light flex items-center gap-2">
+                            <span>🔐</span>
+                            <span>Acesso Restrito</span>
+                        </h3>
+                        <button type="button" onclick="hideSecretAdminPanel()"
+                                class="px-3 py-1.5 rounded border border-slate-700 hover:border-red-400 text-slate-300 hover:text-red-300 text-xs transition-colors cursor-pointer">
+                            Sair e ocultar painel
+                        </button>
+                    </div>
+                    <form id="admin-pin-form" onsubmit="handlePinSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+                        <input type="password" id="admin-pin-input" required autocomplete="off"
+                               placeholder="Digite o PIN local"
+                               class="flex-1 px-4 py-2.5 rounded bg-obsidian border border-slate-700 focus:border-gold focus:outline-none text-slate-100 text-sm">
+                        <button type="submit"
+                                class="px-6 py-2.5 rounded bg-gold hover:bg-gold-light text-obsidian font-cinzel font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                            Desbloquear
+                        </button>
+                    </form>
+                    <p id="admin-pin-error" class="text-red-400 text-xs mt-2 hidden"></p>
+                </div>
+
+                <!-- Etapa 2: Painel de Gerenciamento Desbloqueado -->
+                <div id="admin-unlocked-panel" class="hidden space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gold/20 pb-3">
+                        <div>
+                            <h3 class="font-cinzel text-lg font-bold text-gold-light flex items-center gap-2">
+                                <span>🔓</span>
+                                <span>Gerenciador de Mídia</span>
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5">
+                                Adicione ou remova vídeos e copie o código pronto de <code class="text-gold-light">defaultVideos</code> para colar no GitHub.
+                            </p>
+                        </div>
+                        <button type="button" onclick="hideSecretAdminPanel()"
+                                class="px-4 py-2 rounded bg-obsidian border border-red-500/40 hover:border-red-400 text-red-300 text-xs font-medium transition-colors shrink-0 cursor-pointer">
+                            Sair e ocultar painel
+                        </button>
+                    </div>
+
+                    <form id="add-video-form" onsubmit="handleAddVideo(event)" class="flex flex-col sm:flex-row gap-3">
+                        <input type="url" id="video-url" required placeholder="URL do YouTube (obrigatório)"
+                               class="flex-1 px-4 py-2.5 rounded bg-obsidian border border-slate-700 focus:border-gold focus:outline-none text-slate-100 text-sm">
+                        <input type="text" id="video-title" placeholder="Título do vídeo (opcional)"
+                               class="flex-1 px-4 py-2.5 rounded bg-obsidian border border-slate-700 focus:border-gold focus:outline-none text-slate-100 text-sm">
+                        <button type="submit"
+                                class="px-6 py-2.5 rounded bg-gold hover:bg-gold-light text-obsidian font-cinzel font-bold text-sm uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer">
+                            + Adicionar
+                        </button>
+                    </form>
+                    <p id="video-error" class="text-red-400 text-xs hidden"></p>
+
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                        <button type="button" onclick="copyDefaultVideosSnippet()"
+                                class="px-3.5 py-2 rounded bg-obsidian border border-gold/40 hover:border-gold text-gold-light text-xs font-medium transition-colors cursor-pointer">
+                            🧩 Copiar código defaultVideos (GitHub)
+                        </button>
+                        <button type="button" onclick="toggleChangePinBox()"
+                                class="px-3.5 py-2 rounded bg-obsidian border border-slate-700 hover:border-ice text-ice text-xs font-medium transition-colors cursor-pointer">
+                            🔑 Alterar PIN Local
+                        </button>
+                    </div>
+
+                    <!-- Alterar PIN -->
+                    <div id="change-pin-box" class="hidden rounded bg-obsidian/90 border border-slate-800 p-4">
+                        <form onsubmit="handleChangePin(event)" class="flex flex-col sm:flex-row gap-3">
+                            <input type="password" id="new-pin-input" required minlength="4"
+                                   placeholder="Novo PIN (mín. 4 caracteres)"
+                                   class="flex-1 px-3 py-2 rounded bg-slateDark border border-slate-700 focus:border-gold focus:outline-none text-slate-100 text-xs">
+                            <button type="submit"
+                                    class="px-4 py-2 rounded bg-gold/90 hover:bg-gold text-obsidian font-cinzel font-bold text-xs uppercase cursor-pointer">
+                                Salvar PIN
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Área de exportação / feedback -->
+                    <div id="export-box" class="hidden space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span id="export-label" class="text-xs font-cinzel text-gold-light uppercase tracking-wider">Código Gerado</span>
+                            <span id="export-feedback" class="text-xs text-green-400"></span>
+                        </div>
+                        <textarea id="export-textarea" rows="6" readonly
+                                  class="w-full p-3 rounded bg-obsidian border border-gold/30 text-slate-200 font-mono text-xs focus:outline-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galeria de Vídeos -->
+            <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Preenchido dinamicamente via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="relative z-10 bg-obsidian border-t border-gold/20 py-10 px-4 mt-16">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <p class="font-cinzel font-bold text-gold-gradient text-lg tracking-widest">
+                    VALHALLA © 2026
+                </p>
+                <p class="text-slate-500 text-xs mt-1">
+                    L2 Reborn Eternal 10x Interlude • Clã BR fundado em Abril de 2026
+                </p>
+            </div>
+
+            <a href="https://discord.gg/3NxWqZ7t2Y" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-2.5 px-5 py-2.5 rounded bg-slateCard border border-[#5865F2]/50 hover:bg-[#5865F2] text-white text-sm font-medium transition-all">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+                Nosso Discord
+            </a>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        /* ==============================================================
+           CONFIGURAÇÃO DE RECRUTAMENTO (GOOGLE FORMS)
+           Cole o link de compartilhamento do seu Google Forms entre as
+           aspas abaixo para ativar o botão na aba Recrutamento.
+           Exemplo: const GOOGLE_FORMS_URL = "https://forms.gle/xxxxx";
+        ============================================================== */
+        const GOOGLE_FORMS_URL = "";
+
+        // === ÁREA DO ADMIN (GITHUB): COLE SEUS VÍDEOS AQUI ===
+        const defaultVideos = [
+            {
+                id: 'placeholder-1',
+                title: 'Castle Siege - Valhalla vs Rivais',
+                tag: 'Castle Siege',
+                youtubeId: null
+            },
+            {
+                id: 'placeholder-2',
+                title: 'Raid Boss Epic Fight',
+                tag: 'Raid Boss',
+                youtubeId: null
+            },
+            {
+                id: 'placeholder-3',
+                title: 'Highlights PvP Eternal 10x',
+                tag: 'PvP & GvG',
+                youtubeId: null
+            }
+        ];
+
+        const DISCORD_INVITE_URL = "https://discord.gg/3NxWqZ7t2Y";
+        const STORAGE_KEY = 'valhalla_clan_videos_v1';
+        const PIN_STORAGE_KEY = 'valhalla_leader_pin_v1';
+        const DEFAULT_PIN = 'valhalla2026';
+
+        let isAdminPanelVisible = false;
+        let isAdminUnlocked = false;
+
+        /* ==========================================
+           NAVEGAÇÃO POR ABAS (SPA)
+        ========================================== */
+        function switchTab(tabName, event) {
+            if (event) event.preventDefault();
+
+            document.querySelectorAll('.tab-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            const activeSection = document.getElementById(`tab-${tabName}`);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-tab') === tabName) {
+                    link.classList.add('active');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        /* ==========================================
+           RECRUTAMENTO (GOOGLE FORMS / DISCORD)
+        ========================================== */
+        function renderRecruitment() {
+            const container = document.getElementById('recruitment-content');
+            const url = (GOOGLE_FORMS_URL || "").trim();
+
+            if (url) {
+                container.innerHTML = `
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gold/15 border-2 border-gold flex items-center justify-center text-3xl shadow-gold-glow">
+                        ⚔️
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-bold text-gold-light mb-3">
+                        Alistamento Aberto
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-7">
+                        Clique no botão abaixo para preencher sua ficha de alistamento oficial no Google Forms. Após enviar, nossa liderança (Ragnar, Matheus e Word) analisará suas informações.
+                    </p>
+                    <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 w-full py-4 px-6 rounded bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-obsidian font-cinzel font-bold uppercase tracking-wider text-sm hover:shadow-gold-lg transition-all transform hover:-translate-y-0.5 mb-4">
+                        📋 Preencher Ficha de Alistamento (Google Forms)
+                    </a>
+                    <a href="${DISCORD_INVITE_URL}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 w-full py-3 px-6 rounded bg-[#5865F2]/20 hover:bg-[#5865F2] border border-[#5865F2]/60 text-white text-sm font-medium transition-all">
+                        Entrar no Discord do Valhalla
+                    </a>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gold/15 border-2 border-gold flex items-center justify-center text-3xl shadow-gold-glow">
+                        🛡️
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-bold text-gold-light mb-3">
+                        Alistamento Aberto
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-7">
+                        Quer lutar ao lado de <strong class="text-gold-light">Valhalla</strong> no L2 Reborn Eternal 10x? Entre diretamente no nosso Discord e procure um dos líderes (<strong class="text-ice">Ragnar, Matheus ou Word</strong>) informando seu nick, classe, nível e horário disponível.
+                    </p>
+                    <a href="${DISCORD_INVITE_URL}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2.5 w-full py-4 px-6 rounded bg-[#5865F2] hover:bg-[#4752c4] text-white font-cinzel font-bold uppercase tracking-wider text-sm transition-all shadow-[0_0_20px_rgba(88,101,242,0.35)]">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                        Entrar no Discord para Alistar-se
+                    </a>
+                `;
+            }
+        }
+
+        /* ==========================================
+           MODO ADMIN INVISÍVEL (URL ?admin=valhalla OU CTRL+SHIFT+L)
+        ========================================== */
+        function getAdminPin() {
+            try {
+                return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
+            } catch (e) {
+                return DEFAULT_PIN;
+            }
+        }
+
+        function showSecretAdminPanel() {
+            isAdminPanelVisible = true;
+            const container = document.getElementById('secret-admin-container');
+            const pinScreen = document.getElementById('admin-pin-screen');
+            const unlockedPanel = document.getElementById('admin-unlocked-panel');
+
+            switchTab('midia');
+            container.classList.remove('hidden');
+
+            if (isAdminUnlocked) {
+                pinScreen.classList.add('hidden');
+                unlockedPanel.classList.remove('hidden');
+            } else {
+                pinScreen.classList.remove('hidden');
+                unlockedPanel.classList.add('hidden');
+                setTimeout(() => {
+                    const input = document.getElementById('admin-pin-input');
+                    if (input) input.focus();
+                }, 100);
+            }
+        }
+
+        function hideSecretAdminPanel() {
+            isAdminPanelVisible = false;
+            isAdminUnlocked = false;
+            document.getElementById('secret-admin-container').classList.add('hidden');
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('admin-pin-error').classList.add('hidden');
+            document.getElementById('export-box').classList.add('hidden');
+            document.getElementById('change-pin-box').classList.add('hidden');
+            renderVideos();
+        }
+
+        function handlePinSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('admin-pin-input');
+            const errorEl = document.getElementById('admin-pin-error');
+            const enteredPin = input.value.trim();
+
+            if (enteredPin === getAdminPin()) {
+                isAdminUnlocked = true;
+                input.value = '';
+                errorEl.classList.add('hidden');
+                document.getElementById('admin-pin-screen').classList.add('hidden');
+                document.getElementById('admin-unlocked-panel').classList.remove('hidden');
+                renderVideos();
+            } else {
+                errorEl.textContent = 'PIN incorreto.';
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function toggleChangePinBox() {
+            document.getElementById('change-pin-box').classList.toggle('hidden');
+        }
+
+        function handleChangePin(event) {
+            event.preventDefault();
+            const input = document.getElementById('new-pin-input');
+            const newPin = input.value.trim();
+            if (newPin.length < 4) return;
+
+            try {
+                localStorage.setItem(PIN_STORAGE_KEY, newPin);
+            } catch (e) {
+                // Ignora erro de cota
+            }
+            input.value = '';
+            document.getElementById('change-pin-box').classList.add('hidden');
+            showExportOutput('PIN Atualizado', `Novo PIN local salvo neste navegador (${newPin.replace(/./g, '•')}).`, 'PIN salvo com sucesso!');
+        }
+
+        // Atalho de teclado secreto: Ctrl + Shift + L (ou Cmd + Shift + L)
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
+                e.preventDefault();
+                if (isAdminPanelVisible) {
+                    hideSecretAdminPanel();
+                } else {
+                    showSecretAdminPanel();
+                }
+            }
+        });
+
+        /* ==========================================
+           GALERIA DE VÍDEOS DO YOUTUBE
+        ========================================== */
+        function getVideos() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : defaultVideos;
+            } catch (e) {
+                return defaultVideos;
+            }
+        }
+
+        function saveVideos(videos) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(videos));
+            } catch (e) {
+                // Ignora erro de cota
+            }
+        }
+
+        function extractYouTubeId(url) {
+            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
+            const match = url.match(regExp);
+            return match ? match[1] : null;
+        }
+
+        function renderVideos() {
+            const grid = document.getElementById('videos-grid');
+            const videos = getVideos();
+            grid.innerHTML = '';
+
+            videos.forEach(video => {
+                const card = document.createElement('div');
+                card.className = 'runic-card rounded-lg overflow-hidden flex flex-col';
+
+                let mediaHtml = '';
+                if (video.youtubeId) {
+                    mediaHtml = `
+                        <div class="relative w-full aspect-video bg-black">
+                            <iframe 
+                                class="w-full h-full"
+                                src="https://www.youtube.com/embed/${video.youtubeId}" 
+                                title="${escapeHtml(video.title)}"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    `;
+                } else {
+                    mediaHtml = `
+                        <div class="relative w-full aspect-video bg-gradient-to-br from-slateDark via-obsidian to-slateCard flex flex-col items-center justify-center p-4 text-center border-b border-gold/20">
+                            <div class="w-14 h-14 rounded-full bg-gold/15 border border-gold/50 flex items-center justify-center mb-2">
+                                <svg class="w-6 h-6 text-gold ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs text-slate-400">Em breve</span>
+                        </div>
+                    `;
+                }
+
+                const deleteBtnHtml = isAdminUnlocked ? `
+                    <button onclick="deleteVideo('${video.id}')" title="Remover vídeo"
+                            class="text-slate-500 hover:text-red-400 transition-colors p-1.5 rounded hover:bg-white/5 shrink-0 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                    </button>
+                ` : '';
+
+                card.innerHTML = `
+                    ${mediaHtml}
+                    <div class="p-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-cinzel uppercase tracking-wider text-gold">${escapeHtml(video.tag || 'Valhalla')}</span>
+                            <h4 class="font-semibold text-slate-100 text-sm truncate">${escapeHtml(video.title)}</h4>
+                        </div>
+                        ${deleteBtnHtml}
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function handleAddVideo(event) {
+            event.preventDefault();
+            if (!isAdminUnlocked) return;
+
+            const urlInput = document.getElementById('video-url');
+            const titleInput = document.getElementById('video-title');
+            const errorEl = document.getElementById('video-error');
+
+            const url = urlInput.value.trim();
+            const title = titleInput.value.trim() || 'Vídeo Valhalla';
+            const youtubeId = extractYouTubeId(url);
+
+            if (!youtubeId) {
+                errorEl.textContent = 'Link inválido! Cole uma URL válida do YouTube.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            const videos = getVideos();
+            videos.unshift({
+                id: 'vid-' + Date.now(),
+                title: title,
+                tag: 'YouTube',
+                youtubeId: youtubeId
+            });
+
+            saveVideos(videos);
+            renderVideos();
+            urlInput.value = '';
+            titleInput.value = '';
+        }
+
+        function deleteVideo(id) {
+            if (!isAdminUnlocked) return;
+            const videos = getVideos().filter(v => v.id !== id);
+            saveVideos(videos);
+            renderVideos();
+        }
+
+        function copyTextFallback(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'absolute';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {
+                // Ignora erro
+            }
+            document.body.removeChild(temp);
+        }
+
+        function showExportOutput(label, content, feedback) {
+            const box = document.getElementById('export-box');
+            const labelEl = document.getElementById('export-label');
+            const feedbackEl = document.getElementById('export-feedback');
+            const textarea = document.getElementById('export-textarea');
+
+            labelEl.textContent = label;
+            textarea.value = content;
+            feedbackEl.textContent = feedback;
+            box.classList.remove('hidden');
+            copyTextFallback(content);
+        }
+
+        function copyDefaultVideosSnippet() {
+            if (!isAdminUnlocked) return;
+            const videos = getVideos();
+            const snippet = `// === ÁREA DO ADMIN (GITHUB): COLE SEUS VÍDEOS AQUI ===\nconst defaultVideos = ${JSON.stringify(videos, null, 4)};`;
+            showExportOutput('Código defaultVideos (GitHub)', snippet, 'Copiado! Substitua o defaultVideos no index.html.');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        /* ==========================================
+           PARTÍCULAS DE FUNDO (BRASAS E NEVE)
+        ========================================== */
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(45, Math.floor(window.innerWidth / 30));
+            for (let i = 0; i < count; i++) {
+                const isEmber = Math.random() > 0.5;
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 0.6,
+                    speedY: isEmber ? -(Math.random() * 0.4 + 0.15) : (Math.random() * 0.4 + 0.15),
+                    speedX: (Math.random() - 0.5) * 0.3,
+                    alpha: Math.random() * 0.5 + 0.15,
+                    color: isEmber ? '212, 175, 55' : '165, 216, 255'
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+
+                if (p.y < -10) p.y = canvas.height + 10;
+                if (p.y > canvas.height + 10) p.y = -10;
+                if (p.x < -10) p.x = canvas.width + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        window.onload = function() {
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+            renderRecruitment();
+            renderVideos();
+
+            // Verifica parâmetro secreto na URL: ?admin=valhalla
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('admin') === 'valhalla') {
+                showSecretAdminPanel();
+            }
+        };
+    </script>
+</body>
+</html>
